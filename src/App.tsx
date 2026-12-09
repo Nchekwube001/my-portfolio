@@ -1,4 +1,5 @@
 import { useState, useSyncExternalStore } from "react";
+import { FiArrowDownRight, FiArrowUpRight, FiMoon, FiSun } from "react-icons/fi";
 import {
   EXPERIENCES,
   myEmail,
@@ -85,7 +86,11 @@ function App() {
           }
           aria-label={`Switch to ${appearance === "light" ? "dark" : "light"} appearance`}
         >
-          <span aria-hidden="true">{appearance === "light" ? "◐" : "☼"}</span>
+          {appearance === "light" ? (
+            <FiMoon className="ui-icon" aria-hidden="true" focusable="false" />
+          ) : (
+            <FiSun className="ui-icon" aria-hidden="true" focusable="false" />
+          )}
           <span className="appearance-label">
             {appearance === "light" ? "Dark" : "Light"}
           </span>
@@ -108,7 +113,12 @@ function App() {
             </p>
             <div className="hero-actions">
               <a className="primary-link" href="#work">
-                See what I’ve built <span aria-hidden="true">↘</span>
+                See what I’ve built
+                <FiArrowDownRight
+                  className="ui-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
               </a>
               <a
                 className="secondary-link"
@@ -116,7 +126,12 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Résumé <span aria-hidden="true">↗</span>
+                Résumé
+                <FiArrowUpRight
+                  className="ui-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
               </a>
             </div>
             <div className="hero-meta" aria-label="Areas of work">
@@ -154,9 +169,11 @@ function App() {
                     <span className="product-board-number">0{index + 1}</span>
                     <img src={icon} alt="" />
                     <span>{title}</span>
-                    <span className="product-board-arrow" aria-hidden="true">
-                      ↗
-                    </span>
+                    <FiArrowUpRight
+                      className="ui-icon product-board-arrow"
+                      aria-hidden="true"
+                      focusable="false"
+                    />
                   </div>
                 ))}
               </div>
@@ -238,7 +255,12 @@ function App() {
                           rel="noopener noreferrer"
                           aria-label={`${title} on the App Store`}
                         >
-                          App Store <span aria-hidden="true">↗</span>
+                          App Store
+                          <FiArrowUpRight
+                            className="ui-icon"
+                            aria-hidden="true"
+                            focusable="false"
+                          />
                         </a>
                       )}
                       {playUrl && (
@@ -248,7 +270,12 @@ function App() {
                           rel="noopener noreferrer"
                           aria-label={`${title} on Google Play`}
                         >
-                          Google Play <span aria-hidden="true">↗</span>
+                          Google Play
+                          <FiArrowUpRight
+                            className="ui-icon"
+                            aria-hidden="true"
+                            focusable="false"
+                          />
                         </a>
                       )}
                     </div>
@@ -330,7 +357,11 @@ function App() {
             <div className="contact-bottom">
               <a className="contact-email" href={`mailto:${myEmail}`}>
                 {myEmail}
-                <span aria-hidden="true">↗</span>
+                <FiArrowUpRight
+                  className="ui-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
               </a>
               <a
                 className="resume-link"
@@ -338,7 +369,12 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open my résumé ↗
+                Open my résumé
+                <FiArrowUpRight
+                  className="ui-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
               </a>
             </div>
           </div>
@@ -354,21 +390,36 @@ function App() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                LinkedIn ↗
+                LinkedIn
+                <FiArrowUpRight
+                  className="ui-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
               </a>
               <a
                 href="https://github.com/Nchekwube001"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub ↗
+                GitHub
+                <FiArrowUpRight
+                  className="ui-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
               </a>
               <a
                 href="https://x.com/frxnsix_?s=21&t=QJ8FjRTEBefSuT7Z11VUPg"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                X ↗
+                X
+                <FiArrowUpRight
+                  className="ui-icon"
+                  aria-hidden="true"
+                  focusable="false"
+                />
               </a>
             </div>
           </footer>
